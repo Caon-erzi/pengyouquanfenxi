@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>朋友圈识人 - AI客户性格分析</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="ph-fill ph-magic-wand"></i>
+                <span>Moments AI</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="active">分析台</a>
+                <a href="#">客户库</a>
+                <a href="#">设置API</a>
+            </nav>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="hero-section" id="hero-section">
+                <div class="badge">✨ 搭载最新多模态大模型</div>
+                <h1 class="title">洞察朋友圈，预判客户心智</h1>
+                <p class="subtitle">上传连续的朋友圈截图或文本，AI将深度解析客户的性格偏好、消费习惯及最佳沟通策略，助您精准营销。</p>
+            </section>
+
+            <section class="analysis-workspace">
+                <!-- Input Area -->
+                <div class="panel input-panel" id="input-panel">
+                    <div class="panel-header">
+                        <h2><i class="ph ph-image"></i> 上传朋友圈物料</h2>
+                        <span class="status-indicator">就绪</span>
+                    </div>
+                    
+                    <div class="upload-area" id="drop-zone">
+                        <i class="ph ph-upload-simple upload-icon"></i>
+                        <h3>点击或拖拽上传截图</h3>
+                        <p>支持 JPG, PNG，最多支持上传9张</p>
+                        <input type="file" id="file-input" multiple accept="image/*" hidden>
+                        <button class="btn btn-outline" onclick="document.getElementById('file-input').click()">选择文件</button>
+                    </div>
+
+                    <div class="text-input-area">
+                        <label for="text-input">或直接粘贴朋友圈文案：</label>
+                        <textarea id="text-input" placeholder="例如：今天又去喝了某某咖啡，感觉最近真的太累了，需要放松一下..."></textarea>
+                    </div>
+
+                    <div class="action-bar">
+                        <button class="btn btn-primary" id="analyze-btn">
+                            <i class="ph ph-sparkle"></i>开始 AI 深度分析
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div class="panel loading-panel hidden" id="loading-panel">
+                    <div class="ai-brain-animation">
+                        <div class="ring ring-1"></div>
+                        <div class="ring ring-2"></div>
+                        <div class="ring ring-3"></div>
+                        <i class="ph-fill ph-brain"></i>
+                    </div>
+                    <h2 id="loading-title">AI 大模型正在解析...</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <ul class="loading-steps" id="loading-steps">
+                        <li class="pending">正在提取图像与文本特征...</li>
+                        <li class="pending">多模态情绪与语义分析中...</li>
+                        <li class="pending">构建高维心理学画像...</li>
+                        <li class="pending">生成营销与沟通策略...</li>
+                    </ul>
+                </div>
+
+                <!-- Result Area -->
+                <div class="panel result-panel hidden" id="result-panel">
+                    <div class="panel-header">
+                        <h2><i class="ph ph-chart-polar"></i> 客户解析报告</h2>
+                        <button class="btn btn-icon" title="导出报告"><i class="ph ph-download-simple"></i></button>
+                    </div>
+
+                    <div class="result-grid">
+                        <div class="result-card overview-card">
+                            <h3>核心特质标签</h3>
+                            <div class="tags" id="trait-tags">
+                                <!-- Tags will be generated here -->
+                            </div>
+                            <p class="summary-text" id="ai-summary"></p>
+                        </div>
+
+                        <div class="result-card chart-card">
+                            <h3>大五人格 (OCEAN) 维度</h3>
+                            <div class="chart-container">
+                                <canvas id="ocean-chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="result-card pref-card">
+                            <h3>生活方式与消费偏好</h3>
+                            <ul class="pref-list" id="pref-list">
+                                <!-- Preferences will be generated here -->
+                            </ul>
+                        </div>
+
+                        <div class="result-card tips-card">
+                            <h3>💡 最佳沟通与成交策略</h3>
+                            <div class="strategy-content" id="strategy-content">
+                                <!-- Strategy will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="action-bar center">
+                        <button class="btn btn-outline" id="reset-btn">分析新客户</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
